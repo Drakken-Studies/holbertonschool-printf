@@ -10,4 +10,14 @@
 
 int _printf(const char *format, ...);
 
+/**
+ * specifier - Processes a conversion specifier
+ * @spec: The conversion character to process
+ * @args: The variadic argument list
+ *
+ * Return: Number of characters printed, or -1 on error
+ */
+
+int specifier(char spec, va_list *args)
+
 #endif
