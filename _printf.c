@@ -24,6 +24,11 @@ int _printf(const char *format, ...)
 	{
 		if (format[i] == '%') /* Check for specifier */
 		{
+			if (format[i + 1] == '\0') /* check if spec exists*/
+			{
+				va_end(args);
+				return (-1);
+			}
 			count += specifier(format[i + 1], &args);
 			i++;
 		}
