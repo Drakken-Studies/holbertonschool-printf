@@ -1,8 +1,4 @@
 #include "main.h"
-#include <stdio.h>
-#include <limits.h>
-#include <stdarg.h>
-#include <unistd.h>
 
 /**
  * _printf - Writes output to stdout.
@@ -18,19 +14,24 @@ int _printf(const char *format, ...)
 	int count, i;
 	va_list args;
 
-	if (format == NULL)				/* Checking if format is viable*/
+	if (format == NULL) /* Checking if format is viable*/
 		return (-1);
 
-	va_start(args, format);				/* Initialising and start args iteration*/
+	va_start(args, format); /* Initialising and start args iteration*/
 	count = 0;
 	i = 0;
-
-	while (format[i] != '\0')			/* Iterate through format elements*/
+	while (format[i] != '\0') /* Iterate through format elements*/
 	{
-		if (format[i] == '%')			/* Check for specifier */
+		if (format[i] == '%') /* Check for specifier */
 		{
-			specifier(format[i + 1], &args);
+			count += specifier(format[i + 1], &args);
+			i++;
 		}
+		else
+		{
+			write(1, &format[i], 1);
+		}
+		i++;
 	}
-
+	return (count);
 }

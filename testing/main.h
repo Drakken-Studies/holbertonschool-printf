@@ -1,5 +1,8 @@
 #ifndef MAIN_H
 #define MAIN_H
+#include <stdarg.h>
+#include <stdio.h>
+#include <unistd.h>
 
 /**
  * _printf - a function that produces output according to a format.
@@ -18,6 +21,6 @@ int _printf(const char *format, ...);
  * Return: Number of characters printed, or -1 on error
  */
 
-int specifier(char spec, va_list *args)
+int specifier(char spec, va_list *args);
 
 #endif
