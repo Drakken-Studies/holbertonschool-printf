@@ -37,6 +37,8 @@ int specifier(char spec, va_list *args)
 		write(1, &c, 1);
 		count++;
 		break;
+	case '""':
+		break;
 	}
 	return (count);
 }
