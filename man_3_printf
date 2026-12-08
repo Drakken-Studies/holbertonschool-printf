@@ -1,0 +1,114 @@
+.TH _PRINTF 3 "8 December 2026" "Holberton School"
+.SH NAME
+_printf \- Prints formatted output to stdout.
+
+.SH SYNOPSIS
+.nf
+#include "main.h"
+
+int _printf(const char *format, ...);
+.fi
+
+.SH DESCRIPTION
+_printf is a recreation of the standard C printf function,
+developed as part of the Holberton School software engineering program.
+
+The function iterates through a provided format string and prints
+characters using the write function.
+
+When a percent sign is found, the following character is checked
+using switch and case statements to determine how the argument
+should be printed.
+
+Helper functions are used to separate the different printing
+operations and keep the code readable.
+
+.SH CONVERSION SPECIFIERS
+.TP
+.B %c
+Prints a single character.
+.TP
+.B %s
+Prints a string until the null terminator is reached.
+If the string is NULL, (null) is printed.
+.TP
+.B %d
+Prints a signed decimal integer.
+.TP
+.B %i
+Prints a signed decimal integer, the same as %d.
+.TP
+.B %%
+Prints a single percent sign.
+
+.PP
+If a specifier is not recognised, the percent sign and the
+following character are printed as provided on the target system.
+
+.SH INTEGER HANDLING
+Integers are broken down into individual digits using division
+and modulo.
+
+The digits are stored in an array in reverse order.
+The array is then iterated through backwards to print the
+number in the correct order.
+
+If the integer is negative, a negative sign is printed before
+the digits.
+
+The function also handles zero, INT_MIN and INT_MAX on systems
+using 32-bit integers.
+
+.SH RETURN VALUE
+Returns the total number of characters printed, including spaces,
+negative signs and new lines.
+
+The null terminator of a string is not included in the count.
+
+Returns \-1 if the format string is NULL or ends with an
+incomplete percent specifier.
+
+.SH EXAMPLES
+.nf
+_printf("Hello, %s!\en", "Adam");
+_printf("Character: %c\en", 'A');
+_printf("Number: %d\en", 12345);
+_printf("Negative: %i\en", -12345);
+_printf("Percent: %%\en");
+.fi
+
+.PP
+Expected output:
+.nf
+Hello, Adam!
+Character: A
+Number: 12345
+Negative: -12345
+Percent: %
+.fi
+
+.SH LIMITATIONS
+The current version does not handle flags, field width,
+precision or length modifiers.
+
+The following specifiers have not been implemented:
+%u, %o, %x, %X, %p and %f.
+
+Buffer handling is not included in this version.
+
+.SH BUGS
+Errors returned by write are not currently handled.
+
+The argument list is not cleaned up on the normal return path.
+
+Printing unknown specifiers currently depends on the byte
+order of the system.
+
+.SH SEE ALSO
+.BR printf (3),
+.BR write (2),
+.BR stdarg (3)
+
+.SH AUTHORS
+Adam Davies and Jack Brincat.
+Holberton School - printf project.
