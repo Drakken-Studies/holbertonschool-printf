@@ -37,6 +37,12 @@ int specifier(char spec, va_list *args)
 		write(1, &c, 1);
 		count++;
 		break;
+	default:
+		c = spec;
+		j = '%';
+		write(1, &j, 1);
+		write(1, &c, 1);
+		count += 2;
 	}
 	return (count);
 }
