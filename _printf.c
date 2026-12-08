@@ -29,7 +29,10 @@ int _printf(const char *format, ...)
 				va_end(args);
 				return (-1);
 			}
-			count += specifier(format[i + 1], &args);
+			if (format[i + 1] == 'd' || format[i + 1] == 'i')
+				count += spec_two(format[i + 1], &args);
+			else
+				count += specifier(format[i + 1], &args);
 			i++;
 		}
 		else
